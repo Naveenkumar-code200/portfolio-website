@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mapla | Portfolio</title>
+
+<!-- Optional: Google font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== Mobile-first base ===== */
+  :root{
+    --accent:#00eaff;
+    --accent-2:#ff3d7f;
+    --bg:#0d0d0f;
+    --card:#141414;
+    --muted:#999;
+    --glass: rgba(255,255,255,0.03);
+    --max-width:1200px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,#070708 0%, #0e0e10 100%);
+    color:#eaeaea;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+  }
+
+  a{color:inherit;text-decoration:none}
+
+  main{max-width:var(--max-width);margin:0 auto;padding:0 18px}
+
+  /* ===== NAVBAR (sticky) ===== */
+  .navbar{
+    position:sticky;top:0;z-index:1200;
+    backdrop-filter: blur(6px);
+    background: linear-gradient(180deg, rgba(10,10,12,0.88), rgba(10,10,12,0.75));
+    border-bottom:1px solid rgba(255,255,255,0.03);
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;padding:12px 18px;
+  }
+  .brand{font-weight:700;color:var(--accent);letter-spacing:0.2px}
+  .nav-links{display:flex;gap:14px;align-items:center;margin:0;padding:0;list-style:none}
+  .nav-links a{
+    padding:8px 10px;border-radius:8px;color:#ddd;font-weight:600;font-size:15px;transition:all .18s;
+  }
+  .nav-links a:hover{background:var(--glass);color:var(--accent)}
+  .nav-links a.active{background:linear-gradient(90deg, rgba(0,234,255,0.08), rgba(255,61,127,0.05));color:var(--accent);box-shadow:0 6px 18px rgba(0,234,255,0.04)}
+
+  /* Mobile menu icon */
+  .menu-toggle{display:block;background:transparent;border:0;color:#ddd;font-size:22px;cursor:pointer;padding:6px;border-radius:8px}
+  .menu-panel{display:none;position:absolute;right:18px;top:62px;background:#0b0b0c;padding:10px;border-radius:10px;box-shadow:0 12px 36px rgba(0,0,0,0.6)}
+  .menu-panel a{display:block;padding:10px;border-radius:8px;color:#ddd}
+
+  /* ===== HERO (compact) ===== */
+  .hero{padding:40px 0 22px;text-align:center}
+  .hero h1{font-size:24px;margin:0 0 8px;color:#fff}
+  .hero p{margin:0;color:var(--muted);max-width:760px;margin-left:auto;margin-right:auto}
+
+  /* ===== SECTIONS ===== */
+  section{padding:42px 0;border-top:1px solid rgba(255,255,255,0.02)}
+  .section-title{display:flex;gap:12px;align-items:baseline;justify-content:center;margin-bottom:20px}
+  .section-title h2{color:var(--accent);margin:0;font-size:20px}
+  .section-sub{color:var(--muted);font-size:14px;margin-top:6px;text-align:center}
+
+  /* ===== ABOUT ===== */
+  .about-wrap{display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center}
+  .about-grid{display:flex;flex-direction:column;gap:18px;align-items:center;width:100%}
+  .photo{
+    width:160px;height:160px;border-radius:50%;overflow:hidden;border:4px solid rgba(0,234,255,0.12);background:linear-gradient(180deg,#111,#1b1b1b);
+    display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    transform-style:preserve-3d;
+    transition:transform .9s cubic-bezier(.2,.9,.3,1);
+  }
+  .photo img{width:100%;height:100%;object-fit:cover;display:block;backface-visibility:hidden}
+  .photo:hover{transform:rotateY(20deg) scale(1.02)}
+  .about-text{max-width:740px;color:#ddd;text-align:center}
+  .about-list{color:var(--muted);list-style:disc;padding-left:18px;text-align:left;margin-top:12px;max-width:740px}
+
+  /* ===== SKILLS ===== */
+  .skills-wrap{width:100%;display:flex;flex-direction:column;gap:12px;align-items:center}
+  .skill{width:100%;max-width:720px;cursor:pointer;padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02);display:flex;flex-direction:column;gap:8px}
+  .skill p{margin:0;font-weight:600;color:#fff}
+  .bar{width:100%;height:12px;background:#121214;border-radius:999px;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width 1.3s cubic-bezier(.2,.9,.3,1)}
+  .skill-note{color:var(--muted);font-size:13px}
+
+  /* ===== PROJECTS ===== */
+  .projects-grid{display:grid;grid-template-columns:1fr;gap:16px;width:100%}
+  .project{
+    background:linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.03);
+    padding:16px;border-radius:12px;display:flex;flex-direction:column;gap:8px;transition:transform .28s,box-shadow .28s,border-color .28s;
+  }
+  .project:hover{transform:translateY(-8px) scale(1.01);box-shadow:0 20px 50px rgba(0,0,0,0.6);border-color:rgba(0,234,255,0.18)}
+  .project h3{margin:0;font-size:17px;color:#fff}
+  .project p{margin:0;color:var(--muted);line-height:1.5;font-size:14px}
+  .project-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .proj-link{
+    padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.02);color:var(--accent);font-weight:600;border:1px solid rgba(0,234,255,0.06);transition:all .18s;
+  }
+  .proj-link:hover{background:linear-gradient(90deg, rgba(0,234,255,0.06), rgba(255,61,127,0.03));color:var(--accent-2);transform:scale(1.04)}
+
+  /* tech badges */
+  .techs{display:flex;gap:8px;flex-wrap:wrap}
+  .tech{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+
+  /* ===== CONTACT ===== */
+  .contact-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+  form{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
+  .form-group{display:flex;flex-direction:column;align-items:flex-start}
+  input,textarea{
+    width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.25);color:#fff;font-size:15px;outline:none;transition:box-shadow .15s,border-color .15s,transform .08s;
+  }
+  input:focus,textarea:focus{box-shadow:0 8px 30px rgba(0,234,255,0.06);border-color:rgba(0,234,255,0.22);transform:translateY(-2px)}
+  textarea{min-height:120px;resize:vertical}
+  .error{color:#ff6b6b;font-size:13px;margin-top:6px;min-height:18px}
+  .btn{
+    padding:12px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#08101a;font-weight:700;cursor:pointer;font-size:15px;transition:transform .12s,box-shadow .12s;
+  }
+  .btn:active{transform:scale(.99)}
+  .success-msg{color:#8be58b;font-weight:700;font-size:15px;margin-top:6px;min-height:20px}
+
+  /* ===== REVEAL ANIMATIONS ===== */
+  .reveal{opacity:0;transform:translateY(18px) scale(.995);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+  .reveal.show{opacity:1;transform:translateY(0) scale(1)}
+
+  /* ===== Layout wider screens ===== */
+  @media(min-width:720px){
+    .about-grid{flex-direction:row;align-items:center;justify-content:center;gap:26px}
+    .photo{width:200px;height:200px}
+    .projects-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(min-width:1100px){
+    .projects-grid{grid-template-columns:repeat(3,1fr)}
+    .hero h1{font-size:34px}
+  }
+
+  /* extra small layout tweaks */
+  @media(max-width:420px){
+    .photo{width:140px;height:140px}
+    .nav-links{display:none}
+    .menu-toggle{display:block}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" role="navigation" aria-label="Main">
+  <div style="display:flex;gap:14px;align-items:center">
+    <div class="brand"><span style="color:var(--accent-2)"></span></div>
+  </div>
+
+  <!-- desktop links -->
+  <ul class="nav-links" id="navLinks" role="menubar" aria-label="Primary">
+    <li role="none"><a role="menuitem" href="#about" class="nav-link">About</a></li>
+    <li role="none"><a role="menuitem" href="#skills" class="nav-link">Skills</a></li>
+    <li role="none"><a role="menuitem" href="#projects" class="nav-link">Projects</a></li>
+    <li role="none"><a role="menuitem" href="#contact" class="nav-link">Contact</a></li>
+  </ul>
+
+  <!-- mobile toggle -->
+  <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Toggle menu">☰</button>
+  <div class="menu-panel" id="menuPanel" aria-hidden="true">
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#skills" class="mobile-link">Skills</a>
+    <a href="#projects" class="mobile-link">Projects</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <h1><strong>Naveenkumar</strong></h1>
+    <p class="section-sub">Software developer — React | Django | Python. Mobile-first, modern UI, animated project cards & interactive skills.</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal">
+    <div class="section-title"><h2>About</h2></div>
+    <div class="about-wrap">
+      <div class="about-grid">
+        <div class="photo" aria-hidden="true">
+          <!-- Replace 'images/me.jpg' with your image path -->
+          <img src="c:\Naveen\WhatsApp Image 2025-12-12 at 10.40.07 AM.jpeg" alt="Profile photo of Naveenkumar">
+        </div>
+
+        <div class="about-text">
+          <p>Hi — I'm Naveenkumar. I build responsive, accessible web apps with clean UI and smooth interactions. I graduated in Electronics & Communication and moved into full-stack development — React frontends and Django backends.</p>
+
+          <ul class="about-list">
+            <li><strong>Education:</strong> B.E. Electronics & Communication (2019)</li>
+            <li><strong>Goals:</strong> Become a passionate front end developer</li>
+            <li><strong>Contact:</strong> naveenkumar97.be@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="reveal">
+    <div class="section-title"><h2>Skills</h2></div>
+    <p class="section-sub"></p>
+
+    <div class="skills-wrap" id="skillsWrap">
+      <div class="skill" data-skill="HTML">
+        <p>HTML <span style="float:right;color:var(--muted);font-weight:600">95%</span></p>
+        <div class="bar"><div class="fill" data-width="95%"></div></div>
+        <div class="skill-note">Markup & semantic HTML for accessibility</div>
+      </div>
+
+      <div class="skill" data-skill="CSS">
+        <p>CSS <span style="float:right;color:var(--muted);font-weight:600">90%</span></p>
+        <div class="bar"><div class="fill" data-width="90%"></div></div>
+        <div class="skill-note">Responsive layouts, animations, Flexbox & Grid</div>
+      </div>
+
+      <div class="skill" data-skill="JavaScript">
+        <p>JavaScript <span style="float:right;color:var(--muted);font-weight:600">85%</span></p>
+        <div class="bar"><div class="fill" data-width="85%"></div></div>
+        <div class="skill-note">DOM, fetch, ES6+, tooling and patterns</div>
+      </div>
+
+      <div class="skill" data-skill="React">
+        <p>React JS <span style="float:right;color:var(--muted);font-weight:600">80%</span></p>
+        <div class="bar"><div class="fill" data-width="80%"></div></div>
+        <div class="skill-note">Single-page UIs, hooks & component patterns</div>
+      </div>
+
+      <div class="skill" data-skill="Django">
+        <p>Django <span style="float:right;color:var(--muted);font-weight:600">75%</span></p>
+        <div class="bar"><div class="fill" data-width="75%"></div></div>
+        <div class="skill-note">REST APIs, auth, templates & ORM</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <div class="section-title"><h2>Projects</h2></div>
+    <p class="section-sub">At least 3 project cards — each has a long description, tech used, and links to GitHub / LinkedIn demo.</p>
+
+    <div class="projects-grid" id="projectsGrid">
+
+      <article class="project reveal">
+        <h3>Fee Report Management</h3>
+        <p>
+          A comprehensive desktop/web hybrid (Java backend + MySQL) fee management solution. Features include student management, invoice generation (PDF), payment tracking with statuses, search & filter, monthly automated reports, and role-based access for admin & cashier.
+        </p>
+        <div class="techs" aria-hidden="true">
+          <span class="tech">Java</span><span class="tech">MySQL</span><span class="tech">JasperReports</span><span class="tech">Swing / JavaFX</span>
+        </div>
+        <div class="project-meta">
+          <a class="proj-link" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="proj-link" href="#" target="_blank" rel="noopener noreferrer">Live Demo</a>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <h3>Profile Management System</h3>
+        <p>
+          Full-stack Django CRUD application allowing users to register, login, and manage profiles with image upload. Admin dashboard provides user management, email verification flow, form validations, and secure password handling. Built with Django, PostgreSQL and vanilla JS enhanced UI.
+        </p>
+        <div class="techs" aria-hidden="true">
+          <span class="tech">Django</span><span class="tech">PostgreSQL</span><span class="tech">HTML/CSS</span><span class="tech">Vanilla JS</span>
+        </div>
+        <div class="project-meta">
+          <a class="proj-link" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="proj-link" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <h3>Travel App (React)</h3>
+        <p>
+          React-based travel planner with dynamic routing, search & filter, third-party API integration for destinations, interactive image gallery, and booking mock flow. Focused on performant UI, lazy-loading images and accessible interactions.
+        </p>
+        <div class="techs" aria-hidden="true">
+          <span class="tech">React</span><span class="tech">React Router</span><span class="tech">REST APIs</span><span class="tech">CSS Modules</span>
+        </div>
+        <div class="project-meta">
+          <a class="proj-link" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="proj-link" href="#" target="_blank" rel="noopener noreferrer">Live Demo</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="section-title"><h2>Contact</h2></div>
+    <div class="contact-wrap">
+      <p class="section-sub">Send me a message — form validates and shows errors below the inputs.</p>
+
+      <form id="contactForm" novalidate>
+        <div class="form-group">
+          <input id="name" name="name" type="text" placeholder="Your name" aria-describedby="err-name" required>
+          <div id="err-name" class="error" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
+          <input id="email" name="email" type="email" placeholder="you@example.com" aria-describedby="err-email" required>
+          <div id="err-email" class="error" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
+          <textarea id="message" name="message" placeholder="Your message (min 10 chars)" aria-describedby="err-message" required></textarea>
+          <div id="err-message" class="error" aria-live="polite"></div>
+        </div>
+
+        <button class="btn" type="submit">Send Message</button>
+        <div id="formSuccess" class="success-msg" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer style="padding:28px 0;text-align:center;color:var(--muted);font-size:13px">
+    © <span id="year"></span> Built with ❤️
+  </footer>
+
+</main>
+
+<script>
+/* ===== Mobile menu toggle ===== */
+const menuToggle = document.getElementById('menuToggle');
+const menuPanel = document.getElementById('menuPanel');
+menuToggle.addEventListener('click', () => {
+  const open = menuPanel.style.display === 'block';
+  menuPanel.style.display = open ? 'none' : 'block';
+  menuToggle.setAttribute('aria-expanded', !open);
+  menuPanel.setAttribute('aria-hidden', open);
+});
+
+/* Close mobile menu when link clicked */
+document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
+  menuPanel.style.display = 'none';
+  menuToggle.setAttribute('aria-expanded', false);
+  menuPanel.setAttribute('aria-hidden', true);
+}));
+
+/* ===== Smooth active nav highlight (on scroll) ===== */
+const sections = document.querySelectorAll('main section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+const obsNav = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const id = entry.target.id;
+    const link = document.querySelector('.nav-link[href="#' + id + '"]');
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      if (link) link.classList.add('active');
+    }
+  });
+}, {threshold:0.45});
+
+sections.forEach(s => obsNav.observe(s));
+
+/* Also enable clicking nav links -> close mobile menu & smooth scroll behavior handled by CSS */
+document.querySelectorAll('.nav-link').forEach(a => {
+  a.addEventListener('click', (e) => {
+    // close mobile panel if open
+    if (menuPanel.style.display === 'block') {
+      menuPanel.style.display = 'none'; menuToggle.setAttribute('aria-expanded', false);
+    }
+  });
+});
+
+/* ===== Scroll reveal for elements (IntersectionObserver) ===== */
+const revealObserver = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      obs.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.18});
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+document.querySelectorAll('.project.reveal').forEach(el => revealObserver.observe(el));
+
+/* ===== Skills animation: animate on click or when in view ===== */
+function animateFill(fillEl, width) {
+  fillEl.style.width = width;
+}
+document.querySelectorAll('.skill').forEach(skill => {
+  skill.addEventListener('click', () => {
+    const fill = skill.querySelector('.fill');
+    const width = fill.getAttribute('data-width');
+    animateFill(fill, width);
+  });
+});
+
+/* animate fills when skills section in view */
+const skillsWrap = document.getElementById('skillsWrap');
+const skillsObserver = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.fill').forEach(f => {
+        const w = f.getAttribute('data-width');
+        animateFill(f, w);
+      });
+      obs.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.28});
+if (skillsWrap) skillsObserver.observe(skillsWrap);
+
+/* ===== Contact form validation ===== */
+const contactForm = document.getElementById('contactForm');
+const nameInput = document.getElementById('name');
+const emailInput = document.getElementById('email');
+const messageInput = document.getElementById('message');
+
+function setError(elem, msg) {
+  const err = document.getElementById('err-' + elem.id);
+  if (err) err.textContent = msg;
+  elem.setAttribute('aria-invalid', msg ? 'true' : 'false');
+}
+function clearErrors() {
+  setError(nameInput, '');
+  setError(emailInput, '');
+  setError(messageInput, '');
+  document.getElementById('formSuccess').textContent = '';
+}
+
+function validEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+contactForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  clearErrors();
+  let ok = true;
+
+  if (nameInput.value.trim() === '') {
+    setError(nameInput, 'Name is required.');
+    ok = false;
+  }
+  if (!validEmail(emailInput.value.trim())) {
+    setError(emailInput, 'Please enter a valid email.');
+    ok = false;
+  }
+  if (messageInput.value.trim().length < 10) {
+    setError(messageInput, 'Message must be at least 10 characters.');
+    ok = false;
+  }
+
+  if (!ok) {
+    // small visual shake for attention
+    contactForm.animate([
+      { transform: 'translateY(0)' },
+      { transform: 'translateY(-6px)' },
+      { transform: 'translateY(0)' }
+    ], { duration: 220, easing: 'cubic-bezier(.2,.9,.3,1)' });
+    return;
+  }
+
+  // success — show message and reset
+  document.getElementById('formSuccess').textContent = 'Message sent! I will reply soon 🙌';
+  contactForm.reset();
+
+  // optionally animate success
+  document.getElementById('formSuccess').animate([
+    { opacity: 0, transform: 'translateY(6px)' },
+    { opacity: 1, transform: 'translateY(0)' }
+  ], {duration: 260, easing:'ease-out'});
+});
+
+/* ===== Active year ===== */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ===== Accessibility: close mobile panel on escape ===== */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    menuPanel.style.display = 'none';
+    menuToggle.setAttribute('aria-expanded', false);
+  }
+});
+</script>
+</body>
+</html>
