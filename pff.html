@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio - Mapla</title>
+
+<style>
+
+/* BASIC */
+body {
+  background: #0d0d0d;
+  color: white;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 32px;
+  color: #00eaff;
+}
+
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: #111;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #00eaff;
+  z-index: 999;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #00eaff;
+}
+
+/* ABOUT SECTION */
+.about-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.my-photo {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #00eaff;
+  animation: photoRotate 6s infinite linear;
+}
+
+@keyframes photoRotate {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+/* SKILLS */
+.skill {
+  width: 80%;
+  margin: 20px auto;
+  cursor: pointer;
+  text-align: left;
+}
+
+.bar {
+  width: 100%;
+  height: 12px;
+  background: #333;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.fill {
+  width: 0;
+  height: 100%;
+  background: #00eaff;
+  border-radius: 10px;
+  transition: 1.5s;
+}
+
+/* PROJECTS */
+.projects-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.project-card {
+  background: #1c1c1c;
+  padding: 20px;
+  border-radius: 15px;
+  border: 2px solid #00eaff;
+  transition: 0.4s;
+}
+
+.project-card:hover {
+  transform: scale(1.05);
+  border-color: #ff00c8;
+  box-shadow: 0 0 15px #00eaff;
+}
+
+.project-card a {
+  display: inline-block;
+  margin: 10px 8px;
+  color: #00eaff;
+  font-weight: bold;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.project-card a:hover {
+  color: #ff00c8;
+  transform: scale(1.1);
+}
+
+/* CONTACT FORM */
+/* Contact Form */
+form {
+
+  width: 350px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  background: #111;
+  border: 2px solid #555;
+  border-radius: 10px;
+  
+  font-size: 16px;
+}
+
+textarea {
+    
+
+  height: 120px;
+  resize: none;
+}
+
+.error {
+  margin-top: 5px;
+  color: #ff4d4d;
+  font-size: 14px;
+  min-height: 18px; /* space allocate */
+}
+
+button {
+  padding: 12px;
+  font-size: 18px;
+  background: #00eaff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: .3s;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #00bcd4;
+  transform: scale(1.05);
+}
+h1{
+    color: aqua;
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <h2>My Portfolio</h2>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+
+  <div class="about-container">
+    <img src="c:\Naveen\WhatsApp Image 2025-12-12 at 10.40.07 AM.jpeg" class="my-photo">
+    <h1>Naveenkumar</h1>
+    <p style="max-width:500px;">
+      I am a passionate developer skilled in modern web technologies, building clean and smooth UI/UX designs.
+    </p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+
+  <div class="skill" onclick="animateSkill(this)">
+    <p>HTML</p>
+    <div class="bar"><div class="fill" data-width="95%"></div></div>
+  </div>
+
+  <div class="skill" onclick="animateSkill(this)">
+    <p>CSS</p>
+    <div class="bar"><div class="fill" data-width="90%"></div></div>
+  </div>
+
+  <div class="skill" onclick="animateSkill(this)">
+    <p>JavaScript</p>
+    <div class="bar"><div class="fill" data-width="85%"></div></div>
+  </div>
+
+  <div class="skill" onclick="animateSkill(this)">
+    <p>React JS</p>
+    <div class="bar"><div class="fill" data-width="80%"></div></div>
+  </div>
+
+  <div class="skill" onclick="animateSkill(this)">
+    <p>Django</p>
+    <div class="bar"><div class="fill" data-width="75%"></div></div>
+  </div>
+
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+
+  <div class="projects-container">
+
+    <div class="project-card">
+      <h3>Fee Report Management</h3>
+      <p>A complete Java-based fee tracking solution with invoice generation, student management, payment tracking & report automation.</p>
+      <a href="#">GitHub →</a>
+      <a href="#">LinkedIn →</a>
+    </div>
+
+    <div class="project-card">
+      <h3>Profile Management System</h3>
+      <p>Django CRUD app with authentication, image upload, email verification, admin dashboard, and secure backend logic.</p>
+      <a href="#">GitHub →</a>
+      <a href="#">LinkedIn →</a>
+    </div>
+
+    <div class="project-card">
+      <h3>React Travel App</h3>
+      <p>React JS trip planner with API fetch, dynamic routing, search filters, gallery previews & smooth UI animations.</p>
+      <a href="#">GitHub →</a>
+      <a href="#">LinkedIn →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Me</h2>
+
+  <form id="contactForm">
+
+    <div class="form-group">
+      <input type="text" id="name" placeholder="Your Name">
+      <small class="error"></small>
+    </div>
+
+    <div class="form-group">
+      <input type="email" id="email" placeholder="Your Email">
+      <small class="error"></small>
+    </div>
+
+    <div class="form-group">
+      <textarea id="message" placeholder="Your Message"></textarea>
+      <small class="error"></small>
+    </div>
+
+    <button type="submit">Send Message</button>
+
+  </form>
+</section>
+
+<script>
+
+/* SKILLS ANIMATION */
+function animateSkill(skillBox) {
+  let fill = skillBox.querySelector(".fill");
+  let width = fill.getAttribute("data-width");
+  fill.style.width = width;
+}
+
+/* CONTACT FORM VALIDATION */
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let name = document.getElementById("name");
+  let email = document.getElementById("email");
+  let message = document.getElementById("message");
+  let valid = true;
+
+  document.querySelectorAll(".error").forEach(err => err.innerText = "");
+
+  if (name.value.trim() === "") {
+    name.nextElementSibling.innerText = "Name required!";
+    valid = false;
+  }
+
+  let mailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!mailPattern.test(email.value)) {
+    email.nextElementSibling.innerText = "Enter valid email!";
+    valid = false;
+  }
+
+  if (message.value.trim().length < 10) {
+    message.nextElementSibling.innerText = "Minimum 10 characters!";
+    valid = false;
+  }
+
+  if (valid) {
+    alert("Message sent successfully recruiter will meet you soon");
+    document.getElementById("contactForm").reset();
+  }
+});
+</script>
+
+</body>
+</html>
